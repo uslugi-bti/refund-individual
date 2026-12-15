@@ -1,0 +1,9 @@
+2026-12-15 09:50:34.034 | ERROR    | __main__:main:259 — Не удалось запустить Playwright: BrowserType.launch: Executable doesn't exist at /Users/evgeniy/Library/Caches/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-mac-arm64/chrome-headless-shell
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     playwright install                                     ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝

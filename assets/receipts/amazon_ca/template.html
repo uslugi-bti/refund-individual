@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>upload_jxswxio7wm3jlx3c3zlrqf4rzp.pdf</title>
+<style>
+/* pdf2html base stylesheet — fixed-layout, faithful page reproduction. */
+html, body { margin: 0; padding: 0; }
+body { background: #e8e8e8; }
+
+/* One page = a positioning context sized to the PDF page box (CSS px). isolation:isolate makes it a
+   stacking context so each page's per-element paint-order z-indexes stay self-contained (and the fixed
+   sidebars keep sitting above every page's content, form fields included). */
+.page {
+	position: relative;
+	isolation: isolate;
+	margin: 8px auto;
+	background: #fff;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, .3);
+	overflow: hidden;
+}
+
+/* The text-suppressed background raster (vectors + images), behind the text. */
+.bg {
+	position: absolute;
+	left: 0;
+	top: 0;
+	z-index: 0;
+	user-select: none;
+	-webkit-user-select: none;
+	pointer-events: none;
+}
+
+/* Type3-only transparent overlay (Type3Mode.IMAGE): Type3 glyph shapes above the background, below text. */
+.t3o {
+	position: absolute;
+	left: 0;
+	top: 0;
+	z-index: 0;
+	user-select: none;
+	-webkit-user-select: none;
+	pointer-events: none;
+	image-orientation: none;
+}
+
+/* A positioned text run. transform + font-size carry position/rotation/scale; the pooled style class
+   carries font-family/size/color. Runs are emitted in logical reading order (tagged PDFs) but carry an
+   inline z-index equal to their paint sequence, so visual stacking is unaffected by the DOM order. */
+.t {
+	position: absolute;
+	left: 0;
+	top: 0;
+	z-index: 1;
+	white-space: pre;
+	line-height: 1;
+	transform-origin: 0 0;
+	display: inline-block;
+}
+
+/* An extracted image. Each element carries an inline z-index equal to its paint sequence (this class value
+   is only a fallback), so images stack correctly over/under text and vectors no matter the DOM order. */
+.im {
+	position: absolute;
+	left: 0;
+	top: 0;
+	z-index: 1;
+	transform-origin: 0 0;
+	display: block;
+	/* PDF placement ignores EXIF Orientation; browsers honour it by default. Pass-through JPEGs may carry
+	   an Orientation tag, so pin it off to match the PDF (no-op for re-encoded images, which have no EXIF). */
+	image-orientation: none;
+}
+
+/* An extracted vector layer (SVG). Carries an inline z-index equal to its group's paint sequence (this
+   class value is only a fallback), so it layers correctly against text and images regardless of DOM order. */
+.vec {
+	position: absolute;
+	left: 0;
+	top: 0;
+	z-index: 1;
+	overflow: visible;
+	pointer-events: none;
+}
+
+/* Zero-size internal-link target anchor at a destination's exact Y; scroll lands here, not the page top. */
+.dst {
+	position: absolute;
+	left: 0;
+	width: 0;
+	height: 0;
+	scroll-margin-top: 8px;
+}
+
+/* Zero-size holder for <clipPath> defs referenced by clipped vector paths; takes no layout space. */
+.cdefs {
+	position: absolute;
+	width: 0;
+	height: 0;
+	overflow: hidden;
+}
+
+/* A detected ruled table (opt-in): a real, copyable/accessible <table> sized to the grid, laid over the
+   visual layer. Cells are transparent and border-less so the ruling lines and fills underneath show. */
+.tbl {
+	position: absolute;
+	z-index: 1000000000; /* above the paint-order content band (runs/images/vectors carry z-index = paint seq) */
+	border-collapse: collapse;
+	table-layout: fixed;
+	margin: 0;
+	color: #000;
+	line-height: 1.1;
+}
+.tbl td {
+	border: 0;
+	padding: 1px 2px;
+	overflow: hidden;
+	vertical-align: middle;
+	text-align: left;
+	white-space: normal;
+	word-break: break-word;
+}
+
+/* Interactive link boxes and form controls, above the text/image/table layer (which uses a paint-order
+   z-index band). Kept below the fixed sidebars (z-index:10 in the root context; each .page isolates its
+   own high z-indexes). */
+.lnk {
+	position: absolute;
+	z-index: 2000000000;
+	display: block;
+}
+
+.fld {
+	position: absolute;
+	z-index: 2000000000;
+	box-sizing: border-box;
+	font-size: 12px;
+	margin: 0;
+}
+
+/* Collapsible navigation sidebars (opt-in): outline (bookmarks) on the left, thumbnails on the right.
+   Both are fixed, scroll independently, sit above the pages and are hidden when printing. */
+.toc, .thumbs {
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	z-index: 10;
+	background: rgba(250, 250, 250, .97);
+	box-shadow: 0 0 6px rgba(0, 0, 0, .25);
+	overflow: auto;
+	font-family: sans-serif;
+	font-size: 13px;
+	-webkit-user-select: none;
+	user-select: none;
+}
+.toc {
+	left: 0;
+	width: 250px;
+}
+.thumbs {
+	right: 0;
+	width: 172px;
+}
+.toc summary, .thumbs summary {
+	cursor: pointer;
+	padding: 8px 10px;
+	font-weight: bold;
+	position: sticky;
+	top: 0;
+	background: inherit;
+	border-bottom: 1px solid #ddd;
+}
+.toc ul {
+	list-style: none;
+	margin: 0;
+	padding-left: 12px;
+}
+.toc li {
+	margin: 1px 0;
+}
+.toc a, .toc span {
+	display: block;
+	padding: 2px 6px;
+	text-decoration: none;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.toc a {
+	color: #06c;
+}
+.toc a:hover {
+	text-decoration: underline;
+	background: #eef4ff;
+}
+.toc span {
+	color: #333;
+}
+.thumbs ol {
+	list-style: none;
+	margin: 0;
+	padding: 8px;
+}
+.thumbs li {
+	margin: 0 0 10px;
+	text-align: center;
+}
+.thumbs a {
+	text-decoration: none;
+	color: #666;
+	font-size: 11px;
+}
+.thumbs img {
+	display: block;
+	width: 140px;
+	height: auto;
+	margin: 0 auto 2px;
+	border: 1px solid #bbb;
+	background: #fff;
+}
+.thumbs a:hover img {
+	border-color: #06c;
+	box-shadow: 0 0 0 2px #cfe0ff;
+}
+
+/* Print / PDF round-trip: one source page per printed page, no chrome margins or shadow.
+   The exact paper size is pinned by a generated @page rule when all pages share one size. */
+@media print {
+	body { background: #fff; }
+	.toc, .thumbs { display: none; }
+	.page { margin: 0; box-shadow: none; break-after: page; }
+	.page:last-child { break-after: auto; }
+}
+.c0{font-family:Arial, Helvetica, sans-serif;font-size:19px;color:#000000}
+.c1{font-family:Arial, Helvetica, sans-serif;font-size:12px;color:#808080}
+.c2{font-family:Arial, Helvetica, sans-serif;font-size:12px;font-weight:700;color:#000000}
+.c3{font-family:Arial, Helvetica, sans-serif;font-size:8px;color:#808080}
+.c4{font-family:Arial, Helvetica, sans-serif;font-size:10px;font-weight:700;color:#000000}
+.c5{font-family:Arial, Helvetica, sans-serif;font-size:8px;color:#000000}
+.c6{font-family:Arial, Helvetica, sans-serif;font-size:10px;color:#000000}
+.c7{font-family:Arial, Helvetica, sans-serif;font-size:15px;font-weight:700;color:#000000}
+.c8{font-family:Arial, Helvetica, sans-serif;font-size:15px;color:#000000}
+.c9{font-family:Arial, Helvetica, sans-serif;font-size:13px;font-weight:700;color:#000000}
+.c10{font-family:Arial, Helvetica, sans-serif;font-size:10px;color:#8b8b8b}
+@page{size:793.71px 1122.51px;margin:0}
+</style>
+</head>
+<body>
+<style>
+#p0{width:793.71px;height:1122.51px}
+</style>
+<div class="page" id="p0">
+<svg class="cdefs" width="0" height="0"><defs><clipPath id="c0_0"><path d="M37.8 971.3V75.6H755.9V971.3Z"/></clipPath></defs></svg>
+<svg class="vec" style="z-index:1;left:-33.2px;top:-1px;overflow:hidden" width="860.09" height="16.4" viewBox="-33.2 -1 860.09 16.4"><path d="M-32.2 0H825.9V14.4H-32.2V0Z" fill="#373d3e"/></svg>
+<img class="im" src="data:image/png;base64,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" style="z-index:19;width:118.29px;height:38.4px;transform:matrix(1,0,0,1,40.8,27)" alt="">
+<svg class="vec" style="z-index:20;left:36.8px;top:1024.31px;overflow:hidden" width="720.09" height="3" viewBox="36.8 1024.31 720.09 3"><path d="M37.8 1025.3H755.9V1026.3H37.8Z" fill="#c2c2c2" fill-rule="evenodd"/></svg>
+<svg class="vec" style="z-index:111;left:44.8px;top:287.51px;overflow:hidden" width="704.09" height="675" viewBox="44.8 287.51 704.09 675"><g clip-path="url(#c0_0)"><path d="M45.8 288.5H747.9V289.5H45.8Z" fill="#c2c2c2" fill-rule="evenodd"/><path d="M45.8 392.8H747.9V393.8H45.8Z" fill="#c2c2c2" fill-rule="evenodd"/><path d="M45.8 499.8H747.9V500.8H45.8Z" fill="#c2c2c2" fill-rule="evenodd"/><path d="M747.9 755.8H45.8V756.8H747.9Z" fill="#e9e9e9" fill-rule="evenodd"/><path d="M747.9 528.8H45.8V529.8H747.9Z" fill="#e9e9e9" fill-rule="evenodd"/><path d="M45.8 626.8H306.8V726.8H45.8V626.8Z" fill="#f8f8f8"/><path d="M306.8 626.8H357.4V726.8H306.8V626.8Z" fill="#f8f8f8"/><path d="M357.4 626.8H398V726.8H357.4V626.8Z" fill="#f8f8f8"/><path d="M398 626.8H450.8V726.8H398V626.8Z" fill="#f8f8f8"/><path d="M450.8 626.8H535.9V726.8H450.8V626.8Z" fill="#f8f8f8"/><path d="M535.9 626.8H657.5V726.8H535.9V626.8Z" fill="#f8f8f8"/><path d="M657.5 626.8H747.9V726.8H657.5V626.8Z" fill="#f8f8f8"/><path d="M45.8 726.8H306.8V755.8H45.8V726.8Z" fill="#f8f8f8"/><path d="M306.8 754.8H45.8V755.8H306.8Z" fill="#e9e9e9" fill-rule="evenodd"/><path d="M306.8 726.8H357.4V755.8H306.8V726.8Z" fill="#f8f8f8"/><path d="M357.4 754.8H306.8V755.8H357.4Z" fill="#e9e9e9" fill-rule="evenodd"/><path d="M357.4 726.8H398V755.8H357.4V726.8Z" fill="#f8f8f8"/><path d="M398 754.8H357.4V755.8H398Z" fill="#e9e9e9" fill-rule="evenodd"/><path d="M398 726.8H450.8V755.8H398V726.8Z" fill="#f8f8f8"/><path d="M450.8 754.8H398V755.8H450.8Z" fill="#e9e9e9" fill-rule="evenodd"/><path d="M450.8 726.8H535.9V755.8H450.8V726.8Z" fill="#f8f8f8"/><path d="M535.9 754.8H450.8V755.8H535.9Z" fill="#e9e9e9" fill-rule="evenodd"/><path d="M535.9 726.8H657.5V755.8H535.9V726.8Z" fill="#f8f8f8"/><path d="M657.5 754.8H535.9V755.8H657.5Z" fill="#e9e9e9" fill-rule="evenodd"/><path d="M657.5 726.8H747.9V755.8H657.5V726.8Z" fill="#f8f8f8"/><path d="M747.9 754.8H657.5V755.8H747.9Z" fill="#e9e9e9" fill-rule="evenodd"/><path d="M391.1 812.8H423.3V813.8H391.1Z" fill="#e9e9e9" fill-rule="evenodd"/><path d="M423.3 812.8H482.3V813.8H423.3Z" fill="#e9e9e9" fill-rule="evenodd"/><path d="M482.3 812.8H567.4V813.8H482.3Z" fill="#e9e9e9" fill-rule="evenodd"/><path d="M567.4 812.8H689V813.8H567.4Z" fill="#e9e9e9" fill-rule="evenodd"/><path d="M689 812.8H747.9V813.8H689Z" fill="#e9e9e9" fill-rule="evenodd"/><path d="M391.1 932.5H423.3V961.5H391.1V932.5Z" fill="#f8f8f8"/><path d="M423.3 960.5H391.1V961.5H423.3Z" fill="#e9e9e9" fill-rule="evenodd"/><path d="M423.3 932.5H482.3V961.5H423.3V932.5Z" fill="#f8f8f8"/><path d="M482.3 960.5H423.3V961.5H482.3Z" fill="#e9e9e9" fill-rule="evenodd"/><path d="M482.3 932.5H567.4V961.5H482.3V932.5Z" fill="#f8f8f8"/><path d="M567.4 960.5H482.3V961.5H567.4Z" fill="#e9e9e9" fill-rule="evenodd"/><path d="M567.4 932.5H689V961.5H567.4V932.5Z" fill="#f8f8f8"/><path d="M689 960.5H567.4V961.5H689Z" fill="#e9e9e9" fill-rule="evenodd"/><path d="M689 932.5H747.9V961.5H689V932.5Z" fill="#f8f8f8"/><path d="M747.9 960.5H689V961.5H747.9Z" fill="#e9e9e9" fill-rule="evenodd"/></g></svg>
+<svg class="vec" style="z-index:616;left:408.95px;top:82.61px;overflow:hidden" width="339.95" height="173.89" viewBox="408.95 82.61 339.95 173.89"><g clip-path="url(#c0_0)"><path d="M409.9 83.6H747.9V255.5H409.9V83.6Z" fill="#ebf8fa"/><path d="M409.9 83.6H747.9L746.9 84.6H410.9Z" fill="#bbd3de" fill-rule="evenodd"/><path d="M409.9 83.6L410.9 84.6V254.5L409.9 255.5Z" fill="#bbd3de" fill-rule="evenodd"/><path d="M746.9 254.5H410.9L409.9 255.5H747.9Z" fill="#bbd3de" fill-rule="evenodd"/><path d="M747.9 83.6L746.9 84.6V254.5L747.9 255.5Z" fill="#bbd3de" fill-rule="evenodd"/><path d="M420.9 180.5H736.9V181.5H420.9Z" fill="#c2c2c2" fill-rule="evenodd"/></g></svg>
+<div class="t c0" style="z-index:2;transform:matrix(1,0,0,1,612.4,38.41)">Invoice / Facture</div>
+<div class="t c1" style="z-index:21;transform:matrix(1,0,0,1,694.4,1055.09)">Page </div>
+<div class="t c2" style="z-index:26;transform:matrix(1,0,0,1,725.8,1055.09)">1</div>
+<div class="t c1" style="z-index:27;transform:matrix(1,0,0,1,732.51,1055.09)"> of </div>
+<div class="t c2" style="z-index:31;transform:matrix(1,0,0,1,749.2,1055.09)">1</div>
+<div class="t c3" style="z-index:32;transform:matrix(1,0,0,1,37.8,1036.02)">Amazon.com.ca, Inc. </div>
+<div class="t c3" style="z-index:52;transform:matrix(1,0,0,1,37.8,1044.02)">40 King Street West 47th Floor, Toronto, ON M5H 3Y2, Canada</div>
+<div class="t c4" style="z-index:152;transform:matrix(1,0,0,1,456.65,824.23)">Item</div>
+<div class="t c4" style="z-index:156;transform:matrix(1,0,0,1,432.75,842.38)">subtotal /</div>
+<div class="t c4" style="z-index:166;transform:matrix(1,0,0,1,428.35,860.53)">Sous-total</div>
+<div class="t c4" style="z-index:176;transform:matrix(1,0,0,1,465.55,878.67)">de</div>
+<div class="t c4" style="z-index:178;transform:matrix(1,0,0,1,442.2,896.83)">l’article</div>
+<div class="t c5" style="z-index:187;transform:matrix(1,0,0,1,439.85,915.62)">(excl. Tax)</div>
+<div class="t c4" style="z-index:198;transform:matrix(1,0,0,1,501.15,824.23)">Federal Tax /</div>
+<div class="t c4" style="z-index:211;transform:matrix(1,0,0,1,501.25,842.38)">Taxe Fédéral</div>
+<div class="t c5" style="z-index:223;transform:matrix(1,0,0,1,487.25,861.16)">[GST/HST/TPS/TVH]</div>
+<div class="t c4" style="z-index:240;transform:matrix(1,0,0,1,584.95,824.23)">Provincial Tax / Taxe</div>
+<div class="t c4" style="z-index:261;transform:matrix(1,0,0,1,630.6,842.38)">Provinciale</div>
+<div class="t c5" style="z-index:272;transform:matrix(1,0,0,1,572.4,861.16)">[PST/RST/QST/TVP/TVD/TVQ]</div>
+<div class="t c4" style="z-index:297;transform:matrix(1,0,0,1,725.65,824.23)">Tax</div>
+<div class="t c4" style="z-index:300;transform:matrix(1,0,0,1,698.4,842.38)">subtotal /</div>
+<div class="t c4" style="z-index:310;transform:matrix(1,0,0,1,694,860.53)">Sous-total</div>
+<div class="t c4" style="z-index:320;transform:matrix(1,0,0,1,697.25,878.67)">de la taxe</div>
+<div class="t c6" style="z-index:330;transform:matrix(1,0,0,1,396.11,942.83)">Total</div>
+<div class="t c6" style="z-index:335;transform:matrix(1,0,0,1,446.65,942.83)">{{__ITEM_SUBTOTAL_EXCL_TAX__}}</div>
+<div class="t c6" style="z-index:341;transform:matrix(1,0,0,1,537.35,942.83)">{{__FEDERAL_TAX_TOTAL__}}</div>
+<div class="t c6" style="z-index:346;transform:matrix(1,0,0,1,658.95,942.83)">{{__PROVINCIAL_TAX_TOTAL__}}</div>
+<div class="t c6" style="z-index:351;left:auto;right:50.80px;top:942.83px;transform:none;">{{__TAX_TOTAL__}}</div>
+<div class="t c7" style="z-index:356;transform:matrix(1,0,0,1,397.85,764.04)">Invoice Subtotal / Total partiel de la</div>
+<div class="t c7" style="z-index:394;transform:matrix(1,0,0,1,397.85,789.04)">facture</div>
+<div class="t c7" style="z-index:401;left:auto;right:48.8px;top:776.39px;transform:none;">{{__GRAND_TOTAL__}}</div>
+<div class="t c7" style="z-index:407;transform:matrix(1,0,0,1,50.8,509.54)">Invoice details / Détails de la facture</div>
+<div class="t c4" style="z-index:446;transform:matrix(1,0,0,1,46.8,431.73)">Order date / Date de commande</div>
+<div class="t c6" style="z-index:475;transform:matrix(1,0,0,1,222,431.58)">{{__ORDER_DATE_CA__}}</div>
+<div class="t c4" style="z-index:490;transform:matrix(1,0,0,1,46.8,448.73)">Order # / Commande #</div>
+<div class="t c6" style="z-index:510;transform:matrix(1,0,0,1,222,448.58)">{{__BESTELLNUMMER__}}</div>
+<div class="t c4" style="z-index:529;transform:matrix(1,0,0,1,46.8,465.73)">Shipment date / Date d'expédition</div>
+<div class="t c6" style="z-index:562;transform:matrix(1,0,0,1,222,465.58)">{{__SHIPMENT_DATE_CA__}}</div>
+<div class="t c4" style="z-index:577;transform:matrix(1,0,0,1,46.8,482.73)">Shipment # / Expédition #</div>
+<div class="t c6" style="z-index:602;transform:matrix(1,0,0,1,222,482.58)">{{__SHIPMENT_NUMBER__}}</div>
+<div class="t c8" style="z-index:622;transform:matrix(1,0,0,1,420.95,98.14)">Paid / Payé </div>
+<div class="t c6" style="z-index:634;transform:matrix(1,0,0,1,420.95,121.53)">Sold by / Vendu par </div>
+<div class="t c4" style="z-index:654;transform:matrix(1,0,0,1,511.69,121.53)">{{__SELLER_NAME__}}</div>
+<div class="t c4" style="z-index:673;transform:matrix(1,0,0,1,420.95,139.67)">GST/HST # {{__SELLER_GST__}}</div>
+<div class="t c4" style="z-index:721;transform:matrix(1,0,0,1,423.95,194.98)">Invoice date / Date de facturation:</div>
+<div class="t c6" style="z-index:756;transform:matrix(1,0,0,1,588.25,194.82)">{{__INVOICE_DATE_CA__}}</div>
+<div class="t c4" style="z-index:771;transform:matrix(1,0,0,1,423.95,212.98)">Invoice # / N de facture:</div>
+<div class="t c6" style="z-index:796;transform:matrix(1,0,0,1,588.25,212.82)">{{__FACTUURNUMMER__}}</div>
+<div class="t c4" style="z-index:809;transform:matrix(1,0,0,1,423.95,230.98)">Total payable / Total à payer:</div>
+<div class="t c6" style="z-index:839;transform:matrix(1,0,0,1,588.25,230.82)">{{__GRAND_TOTAL__}}</div>
+<div class="t c2" style="z-index:845;transform:matrix(1,0,0,1,83.6,182.89)">{{__CUSTOMER_FULL_NAME__}}</div>
+<div class="t c2" style="z-index:857;transform:matrix(1,0,0,1,83.6,200.89)">{{__CUSTOMER_STREET__}}</div>
+<div class="t c2" style="z-index:876;transform:matrix(1,0,0,1,83.6,218.89)">{{__CUSTOMER_CITY__}}, {{__CUSTOMER_PROVINCE_FULL__}}, {{__CUSTOMER_ZIP__}}</div>
+<div class="t c2" style="z-index:911;transform:matrix(1,0,0,1,83.6,236.89)">CA </div>
+<div class="t c6" style="z-index:914;transform:matrix(1,0,0,1,45.8,270.82)">For questions about your order, visit www.amazon.ca/contact-us / Pour toute question concernant votre commande, visitez le site www.amazon.ca/contact-us</div>
+<div class="t c9" style="z-index:1066;transform:matrix(1,0,0,1,46.8,299.92)">Billing address / Adresse de facturation </div>
+<div class="t c6" style="z-index:1107;transform:matrix(1,0,0,1,46.8,320.07)">{{__CUSTOMER_FULL_NAME__}}</div>
+<div class="t c6" style="z-index:1119;transform:matrix(1,0,0,1,46.8,338.07)">{{__CUSTOMER_STREET__}}</div>
+<div class="t c6" style="z-index:1138;transform:matrix(1,0,0,1,46.8,356.07)">{{__CUSTOMER_CITY__}}, {{__CUSTOMER_PROVINCE_FULL__}}, {{__CUSTOMER_ZIP__}}</div>
+<div class="t c6" style="z-index:1173;transform:matrix(1,0,0,1,46.8,374.07)">CA </div>
+<div class="t c9" style="z-index:1176;transform:matrix(1,0,0,1,311.71,299.92)">Delivery address / Adresse de livraison </div>
+<div class="t c6" style="z-index:1216;transform:matrix(1,0,0,1,311.71,320.07)">{{__CUSTOMER_FULL_NAME__}}</div>
+<div class="t c6" style="z-index:1228;transform:matrix(1,0,0,1,311.71,338.07)">{{__CUSTOMER_STREET__}}</div>
+<div class="t c6" style="z-index:1247;transform:matrix(1,0,0,1,311.71,356.07)">{{__CUSTOMER_CITY__}}, {{__CUSTOMER_PROVINCE_FULL__}}, {{__CUSTOMER_ZIP__}}</div>
+<div class="t c6" style="z-index:1282;transform:matrix(1,0,0,1,311.71,374.07)">CA </div>
+<div class="t c9" style="z-index:1285;transform:matrix(1,0,0,1,576.6,299.92)">Sold by / Vendu par </div>
+<div class="t c6" style="z-index:1305;transform:matrix(1,0,0,1,576.6,320.07)">{{__SELLER_NAME__}}</div>
+<div class="t c6" style="z-index:1325;transform:matrix(1,0,0,1,576.6,338.07)">{{__SELLER_STREET__}}</div>
+<div class="t c6" style="z-index:1356;transform:matrix(1,0,0,1,576.6,356.07)">{{__SELLER_CITY_PROVINCE_ZIP__}}</div>
+<div class="t c6" style="z-index:1376;transform:matrix(1,0,0,1,576.6,374.07)">{{__SELLER_COUNTRY__}}</div>
+<div class="t c9" style="z-index:1383;transform:matrix(1,0,0,1,45.8,408.17)">Order information / Information sur la commande</div>
+<div class="t c4" style="z-index:1430;transform:matrix(1,0,0,1,50.8,541.23)">Description</div>
+<div class="t c4" style="z-index:1441;transform:matrix(1,0,0,1,330.11,541.23)">Qty /</div>
+<div class="t c4" style="z-index:1446;transform:matrix(1,0,0,1,311.8,559.23)">Quantité</div>
+<div class="t c4" style="z-index:1454;transform:matrix(1,0,0,1,373.55,541.23)">Unit</div>
+<div class="t c4" style="z-index:1458;transform:matrix(1,0,0,1,362.91,559.23)">Price /</div>
+<div class="t c4" style="z-index:1465;transform:matrix(1,0,0,1,365.75,577.23)">Prix à</div>
+<div class="t c4" style="z-index:1471;transform:matrix(1,0,0,1,384.65,595.23)">la</div>
+<div class="t c4" style="z-index:1473;transform:matrix(1,0,0,1,367.4,613.23)">pièce</div>
+<div class="t c4" style="z-index:1478;transform:matrix(1,0,0,1,403,541.23)">Discount</div>
+<div class="t c4" style="z-index:1486;transform:matrix(1,0,0,1,404.65,559.23)">/ Remise</div>
+<div class="t c4" style="z-index:1494;transform:matrix(1,0,0,1,469.69,541.23)">Federal Tax /</div>
+<div class="t c4" style="z-index:1507;transform:matrix(1,0,0,1,469.8,559.23)">Taxe Fédéral</div>
+<div class="t c5" style="z-index:1519;transform:matrix(1,0,0,1,455.8,577.87)">[GST/HST/TPS/TVH]</div>
+<div class="t c4" style="z-index:1536;transform:matrix(1,0,0,1,553.51,541.23)">Provincial Tax / Taxe</div>
+<div class="t c4" style="z-index:1557;transform:matrix(1,0,0,1,599.15,559.23)">Provinciale</div>
+<div class="t c5" style="z-index:1568;transform:matrix(1,0,0,1,540.95,577.87)">[PST/RST/QST/TVP/TVD/TVQ]</div>
+<div class="t c4" style="z-index:1593;transform:matrix(1,0,0,1,675,541.23)">Item subtotal /</div>
+<div class="t c4" style="z-index:1608;transform:matrix(1,0,0,1,679.55,559.38)">Sous-total de</div>
+<div class="t c4" style="z-index:1621;transform:matrix(1,0,0,1,707.85,577.53)">l’article</div>
+<div class="t c6" style="z-index:1630;transform:matrix(1,0,0,1,50.8,637.07);width:261px;white-space:wrap;line-height:1.4;">{{__PRODUCT_DESC__}}<br><span class="c10">ASIN: {{__ASIN__}}</span></div>
+<div class="t c6" style="z-index:1800;transform:matrix(1,0,0,1,346.8,637.07)">{{__QTY__}}</div>
+<div class="t c6" style="z-index:1801;transform:matrix(1,0,0,1,362.4,637.07)">{{__UNIT_PRICE__}}</div>
+<div class="t c6" style="z-index:1807;transform:matrix(1,0,0,1,420.75,637.07)">$0.00</div>
+<div class="t c6" style="z-index:1812;transform:matrix(1,0,0,1,505.91,637.07)">{{__FEDERAL_TAX__}}</div>
+<div class="t c6" style="z-index:1817;transform:matrix(1,0,0,1,627.51,637.07)">{{__PROVINCIAL_TAX__}}</div>
+<div class="t c6" style="z-index:1822;left:auto;right:50.80px;top:637.07px;transform:none;">{{__LINE_SUBTOTAL__}}</div>
+<div class="t c6" style="z-index:1828;transform:matrix(1,0,0,1,50.8,737.07)">Shipping charges / Frais d'expédition</div>
+<div class="t c6" style="z-index:1865;transform:matrix(1,0,0,1,367.95,737.07)">{{__SHIPPING_CHARGE__}}</div>
+<div class="t c6" style="z-index:1870;transform:matrix(1,0,0,1,420.75,737.07)">$0.00</div>
+<div class="t c6" style="z-index:1875;transform:matrix(1,0,0,1,505.91,737.07)">{{__FEDERAL_TAX_SHIPPING__}}</div>
+<div class="t c6" style="z-index:1880;transform:matrix(1,0,0,1,627.51,737.07)">{{__PROVINCIAL_TAX_SHIPPING__}}</div>
+<div class="t c6" style="z-index:1885;left:auto;right:50.80px;top:737.07px;transform:none;">{{__SHIPPING_LINE_SUBTOTAL__}}</div>
+</div>
+</body>
+</html>

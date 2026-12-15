@@ -1,0 +1,22 @@
+Edit the existing photograph IN PLACE. Perform ONLY two changes: (1) create clearly visible, realistic plastic deformation from overheating, (2) switch OFF every display, screen, LED and indicator. Preserve everything else exactly as in the original.
+
+DAMAGE LOCATION (CRITICAL): First identify the device and locate ONE physically plausible overheating spot:
+- Power stations / UPS / battery packs: around AC outlets, sockets, charging ports or power connectors.
+- Laptops / PCs: near ventilation grilles, exhaust vents, CPU/GPU area or charging port.
+- Phones / tablets: around the charging port or bottom edge.
+- Other devices: near power inputs, motors, heating elements or ventilation.
+Never place damage randomly or on physically implausible areas.
+
+DAMAGE INTENSITY (IMPORTANT): The deformation MUST be clearly visible at first glance, not barely noticeable. Create convincing heat-softened plastic with an irregular, visibly warped contour. Include pronounced but localized bending, inward or outward sagging, rounded melted edges, slight buckling and uneven distortion of the original plastic surface. Make the affected plastic look as if it softened under high heat and partially lost its original shape. Use realistic three-dimensional deformation with natural highlights and shadows to emphasize the altered geometry. The damage must be stronger than a tiny surface imperfection, yet confined to ONE small area. Aim for moderate, unmistakable melting while keeping the device recognizable and mostly intact.
+
+NO burn marks, soot, charring, discoloration, yellowing, flames, holes, exposed internals or large missing sections. No damage outside the single affected area.
+
+TEXT & LOGOS: Preserve all original text, logos, labels and symbols. If located on the warped area, distort them only as naturally required by the physical deformation. Keep them as readable as possible. No invented text or AI artifacts.
+
+DISPLAYS: Turn off all screens, LEDs and indicators completely. No glow or emitted light. Preserve their exact shape and position.
+
+STRICT PRESERVATION: Do not alter device dimensions, colors, materials, components, buttons, ports, cables, background or composition. No added or removed objects, scratches, dust or debris.
+
+CAMERA & LIGHTING: Preserve the exact original viewpoint, angle, perspective, aspect ratio, lighting, shadows and color balance. The deformation must look physically real and integrated into the original photograph.
+
+FINAL: Localized photo edit only. Modify the existing pixels in the affected area and displays. Do not regenerate the image or change anything else.

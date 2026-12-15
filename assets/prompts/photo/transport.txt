@@ -1,0 +1,13 @@
+Edit the photograph in place. Localized edit ONLY: (1) moderate impact damage to ONE random corner, as if the device was dropped during transport, (2) switch OFF all screens/indicators. Everything else stays exactly as in original.
+
+DAMAGE: Randomly pick ONE corner and add moderate, believable impact damage: small dents, scratches, chipped paint, slightly bent edges, or minor cracks. Keep it localized around that corner with only subtle nearby scuffs. Do NOT make it look destroyed, burned, exploded, or heavily vandalized. Preserve the device's original design, proportions, components, labels, logos, ports. Do not invent new components or alter the design.
+
+CAMERA: Do not change camera angle, perspective, or viewpoint. Do not rotate, tilt, or reconstruct the device. Preserve original framing and strictly preserve the original aspect ratio.
+
+DISPLAYS: Switch OFF all screens, LEDs, indicators, illuminated buttons. No glow, no light. Screens dark and inactive. Indicator lights unlit. Preserve their shape and position. Do not add new illuminated elements. Mandatory even if original shows the device powered on.
+
+REALISM: Keep original lighting, shadows, reflections, background, sharpness, color balance. Damage must integrate naturally with realistic material textures and subtle contact shadows. No CGI look, no exaggerated damage, no excessive dirt, no smoke, sparks, fire, or debris.
+
+DO NOT CHANGE: device shape, colors, materials, components, buttons, ports, cables, background. No added people, tools, packaging, or debris. No new scratches, dents, cracks, or dust beyond the single chosen corner.
+
+FINAL: Edit the existing photo IN PLACE. Do NOT regenerate the whole image. Apply only realistic, moderate, randomly located corner damage. Switch off every display and indicator. Preserve camera angle and original aspect ratio. Everything else must remain unchanged.

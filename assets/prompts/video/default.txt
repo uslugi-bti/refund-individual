@@ -1,0 +1,16 @@
+Animate the photo into an ultra-realistic 6-second smartphone video.
+The device MUST stay completely still and untouched.
+The ONLY movement is the camera slowly moving forward toward the existing damage.
+
+0-3s: slow physical camera approach (iPhone 15 Pro, handheld).
+3-6s: hold position with subtle natural hand shake.
+
+STRICT:
+- Do NOT touch, move, rotate or lift the device.
+- No hands, fingers or people in frame.
+- Do NOT change, exaggerate or regenerate the damage.
+- No digital zoom, no cuts, no transitions.
+- Preserve original aspect ratio, framing, lighting, background.
+- Real smartphone footage look, not CGI.
+
+Keep the damaged area clearly visible. Exactly 6 seconds. One shot.

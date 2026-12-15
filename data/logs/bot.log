@@ -1,0 +1,32 @@
+2026-12-15 09:50:30.820 | INFO     | utils.logger:setup_logger:91 — Логгер инициализирован. Уровень: INFO
+2026-12-15 09:50:30.821 | INFO     | __main__:main:241 — 🚀 Запуск бота…
+2026-12-15 09:50:30.844 | INFO     | __main__:bootstrap_db:130 — БД инициализирована
+2026-12-15 09:50:30.844 | INFO     | __main__:cleanup_tmp_dir:146 — Временная папка data/tmp очищена (удалено файлов: 0)
+2026-12-15 09:50:30.844 | INFO     | services.pdf_render:start_playwright:69 — Запуск Playwright (Chromium)…
+2026-12-15 09:50:34.034 | ERROR    | __main__:main:259 — Не удалось запустить Playwright: BrowserType.launch: Executable doesn't exist at /Users/evgeniy/Library/Caches/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-mac-arm64/chrome-headless-shell
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     playwright install                                     ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝
+2026-12-15 09:50:34.036 | INFO     | __main__:<module>:336 — Процесс завершён
+2026-12-15 09:51:54.621 | INFO     | utils.logger:setup_logger:91 — Логгер инициализирован. Уровень: INFO
+2026-12-15 09:51:54.622 | INFO     | __main__:main:241 — 🚀 Запуск бота…
+2026-12-15 09:51:54.645 | INFO     | __main__:bootstrap_db:130 — БД инициализирована
+2026-12-15 09:51:54.645 | INFO     | __main__:cleanup_tmp_dir:146 — Временная папка data/tmp очищена (удалено файлов: 0)
+2026-12-15 09:51:54.646 | INFO     | services.pdf_render:start_playwright:69 — Запуск Playwright (Chromium)…
+2026-12-15 09:51:58.623 | INFO     | services.pdf_render:start_playwright:79 — Playwright Chromium запущен
+2026-12-15 09:51:58.868 | INFO     | services.cryptopay_client:start_client:103 — Crypto Pay: подключён (testnet, app_id=62155, name=Steamy Unicorn App)
+2026-12-15 09:51:58.868 | INFO     | services.fal_client:start_client:62 — fal.ai клиент инициализирован (image=google/nano-banana-2.1/edit, video=blackforestlabs/flux-3-max/image-to-video)
+2026-12-15 09:51:59.090 | INFO     | services.scheduler:start_scheduler:127 — Crypto Pay polling зарегистрирован (каждые 15 сек)
+2026-12-15 09:51:59.090 | INFO     | services.scheduler:start_scheduler:136 — Планировщик запущен (TZ=Europe/Kyiv, ежедневно в 10:00)
+2026-12-15 09:51:59.153 | INFO     | __main__:main:283 — Бот @zalupa364837684_bot (id=8983420196) готов к работе
+2026-12-15 09:51:59.154 | INFO     | __main__:main:284 — Админ: 1479747977
+2026-12-15 09:51:59.154 | INFO     | __main__:main:285 — Crypto Pay: включён
+2026-12-15 09:51:59.155 | INFO     | __main__:main:289 — fal.ai (ИИ): включён
+2026-12-15 09:52:07.086 | INFO     | handlers.admin_panel:admin_start:63 — Админ 1479747977 открыл админ-панель через /start
+2026-12-15 10:00:00.007 | INFO     | services.scheduler:daily_maintenance:61 — ⏰ Ежедневное обслуживание запущено
+2026-12-15 10:00:00.019 | INFO     | services.scheduler:daily_maintenance:67 — ✅ Обслуживание завершено за 0.01с: разбанено=0

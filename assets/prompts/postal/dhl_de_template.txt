@@ -1,0 +1,19 @@
+You are given a photo of a Deutsche Post 'Einlieferungsbeleg' (receipt). Recreate this receipt EXACTLY as in the reference image, preserving ALL fonts, logos, layout, decorative elements, paper texture, lighting, camera angle, and the QR code in the bottom-right corner.
+
+Replace the following fields with new values:
+- Header date and time: "{date_str} / {time_str} Uhr"
+- Receipt ID (8 digits after time): "{receipt_id}"
+- Sendungsnummer (12 digits): "{sendungsnummer}"
+- Service code (line under Sendungsnummer): "{tariff}"
+- Sender address (one line, no line breaks): "{poststation_address}"
+- USt.ID Nr.: "{ust_id}"
+
+Keep the QR code EXACTLY as it is in the original image. Do NOT change its size, position, or shape. Do NOT redraw it.
+
+Keep the following text IDENTICAL to the original (do not change):
+- Header title: "{postal_title}"
+- Kundenservice block text (do not modify, do not translate).
+- Status hint text (do not modify, do not translate).
+- Footer text: "{footer_text}"
+
+Output: a photorealistic, high-resolution image of the receipt, same lighting, same paper texture, same camera angle.
