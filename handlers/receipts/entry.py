@@ -1,14 +1,6 @@
 """
 Блок «Создать чек» — точка входа.
-
-Показывает список магазинов. При выборе магазина роутит
-в подроутер handlers/receipts/<store>.py.
-
-Если магазин ещё не реализован — показывает заглушку.
-
-Список магазинов доступен всем всегда (витрина). Цена чека показана
-в шапке, чтобы юзер понимал стоимость заранее. Списание кредитов
-(или демо) происходит в render_pdf магазина через credits_service.
+Индивидуальная версия — без кредитов.
 """
 
 from aiogram import Router, F
@@ -16,15 +8,13 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import Message, CallbackQuery
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from database.models import User, SERVICE_CHECKS
+from database.models import User
 from keyboards.user_kb import (
     BTN_CHECK,
     CALLBACK_RECEIPT_STORE_PREFIX,
     CALLBACK_RECEIPT_CANCEL,
     receipt_stores_inline,
-    topup_prompt_inline,
 )
-from services import credits_service
 from states.states import UserStates
 from utils.logger import logger
 from utils.receipt_data import get_store_label, is_valid_store
@@ -34,30 +24,13 @@ from utils.telegram_helpers import safe_edit_text, safe_answer
 router = Router(name="receipts_entry")
 
 
-# ─── Реализованные магазины (у которых есть свой FSM-роутер) ───
 IMPLEMENTED_STORES: set[str] = {
-    "amazon_de",
-    "amazon_gb",
-    "amazon_be",
-    "amazon_ae",
-    "amazon_ca",
-    "amazon_ie",
-    "amazon_se",
-    "amazon_es",
-    "mediamarkt_de",
-    "mediamarkt_nl",
-    "saturn_de",
-    "otto_de",
-    "galaxus_at",
-    "mediaexpert_pl",
-    "mielectro_es",
-    "fnac_es",
+    "amazon_de", "amazon_gb", "amazon_be", "amazon_ae",
+    "amazon_ca", "amazon_ie", "amazon_se", "amazon_es",
+    "mediamarkt_de", "mediamarkt_nl", "saturn_de", "otto_de",
+    "galaxus_at", "mediaexpert_pl", "mielectro_es", "fnac_es",
 }
 
-
-# ═══════════════════════════════════════════════════════════════
-# ВХОД: «🧾 Создать чек»
-# ═══════════════════════════════════════════════════════════════
 
 @router.message(F.text == BTN_CHECK)
 async def cmd_create_check(
@@ -66,86 +39,17 @@ async def cmd_create_check(
     state: FSMContext,
     session: AsyncSession,
 ):
-    """
-    Показывает список магазинов для чека.
-
-    Витрина доступна всегда, даже если кредитов 0.
-    Цена и текущий остаток показываются в шапке.
-    """
     await state.clear()
-
-    # ─── Цена и что у юзера есть ───
-    price = await credits_service.get_price(session, SERVICE_CHECKS)
-    ok, source = await credits_service.can_afford(session, db_user, SERVICE_CHECKS)
-
-    # ─── Шапка ───
-    if price <= 0:
-        price_line = "<b>Стоимость:</b> бесплатно"
-    else:
-        price_line = f"<b>Стоимость:</b> {credits_service.format_price_credits(price)}"
-
-    # ─── Строка про доступность ───
-    if ok and source == credits_service.SOURCE_DEMO:
-        availability_line = (
-            f"🎁 Доступно по <b>демо</b>: "
-            f"<b>{db_user.demo_checks_remaining}</b> чек(ов)"
-        )
-    elif ok and source == credits_service.SOURCE_CREDITS:
-        if price <= 0:
-            availability_line = "✅ Услуга бесплатна"
-        else:
-            availability_line = (
-                f"💰 Баланс: <b>{credits_service.pluralize_credits(db_user.credits_balance)}</b>"
-            )
-    else:
-        # Не хватает ни демо, ни кредитов — предупреждаем, но список показываем.
-        availability_line = (
-            f"⚠️ <b>Недостаточно кредитов</b>\n"
-            f"💰 Баланс: <b>{credits_service.pluralize_credits(db_user.credits_balance)}</b>"
-        )
 
     text = (
         "🧾 <b>Создание чека</b>\n\n"
-        f"{price_line}\n"
-        f"{availability_line}\n\n"
-        "Выберите магазин из списка ниже 👇\n\n"
-        "<i>Если не нашли нужный магазин — напишите сюда: "
-        "@manager_yurkov</i>"
+        "Выберите магазин из списка ниже 👇"
     )
 
     await state.set_state(UserStates.receipt_choose_store)
+    await message.answer(text, parse_mode="HTML", reply_markup=receipt_stores_inline())
+    logger.info("User {} открыл список магазинов", db_user.id)
 
-    # ─── Inline под сообщением ───
-    kb = receipt_stores_inline()
-
-    # Если не хватает средств — добавляем кнопку «Пополнить баланс»
-    # внизу списка магазинов.
-    if not ok:
-        # topup_prompt_inline возвращает клавиатуру с одной кнопкой.
-        # Объединяем: список магазинов + кнопка пополнения.
-        topup_kb = topup_prompt_inline()
-        # Добавляем ряд с кнопкой пополнения к существующей клавиатуре.
-        combined_rows = list(kb.inline_keyboard) + list(topup_kb.inline_keyboard)
-        from aiogram.types import InlineKeyboardMarkup
-        kb = InlineKeyboardMarkup(inline_keyboard=combined_rows)
-
-    await message.answer(
-        text,
-        parse_mode="HTML",
-        reply_markup=kb,
-    )
-    logger.info(
-        "User {} открыл список магазинов (баланс={}, демо-чеков={}, ok={}, source={})",
-        db_user.id,
-        db_user.credits_balance,
-        db_user.demo_checks_remaining,
-        ok, source,
-    )
-
-
-# ═══════════════════════════════════════════════════════════════
-# ВЫБОР МАГАЗИНА
-# ═══════════════════════════════════════════════════════════════
 
 @router.callback_query(
     UserStates.receipt_choose_store,
@@ -156,12 +60,6 @@ async def choose_store(
     db_user: User,
     state: FSMContext,
 ):
-    """
-    Юзер выбрал магазин.
-
-    Хендлер НЕ проверяет кредиты — это делает consume_or_fail
-    в render_pdf магазина. Здесь только роутинг.
-    """
     code = cb.data[len(CALLBACK_RECEIPT_STORE_PREFIX):]
 
     if not is_valid_store(code):
@@ -171,10 +69,7 @@ async def choose_store(
     label = get_store_label(code) or code
 
     if code in IMPLEMENTED_STORES:
-        logger.info(
-            "User {} выбрал магазин '{}' ({}) для чека",
-            db_user.id, label, code,
-        )
+        logger.info("User {} выбрал магазин '{}' ({})", db_user.id, label, code)
 
         if code == "amazon_de":
             from handlers.receipts.amazon_de import begin_amazon_de
@@ -226,42 +121,22 @@ async def choose_store(
             await begin_fnac_es(cb, state, db_user)
         return
 
-    # ─── Магазин не реализован (заглушка) ───
     await state.set_state(UserStates.receipt_waiting_data)
     await state.update_data(receipt_store=code)
-
-    logger.info(
-        "User {} выбрал магазин '{}' ({}) — в разработке",
-        db_user.id, label, code,
-    )
 
     await safe_edit_text(
         cb.message,
         (
             f"🧾 <b>Создание чека</b>\n\n"
             f"Магазин: <b>{label}</b>\n\n"
-            "⚙️ Функция формирования чека для этого магазина "
-            "находится в разработке.\n"
-            "Скоро здесь можно будет ввести данные и получить PDF."
+            "⚙️ Функция в разработке."
         ),
     )
     await safe_answer(cb)
 
 
-# ═══════════════════════════════════════════════════════════════
-# ОТМЕНА
-# ═══════════════════════════════════════════════════════════════
-
 @router.callback_query(F.data == CALLBACK_RECEIPT_CANCEL)
-async def cancel_receipt(
-    cb: CallbackQuery,
-    state: FSMContext,
-):
-    """Отменяет создание чека и возвращает в главное меню."""
+async def cancel_receipt(cb: CallbackQuery, state: FSMContext):
     await state.clear()
-
-    await safe_edit_text(
-        cb.message,
-        "❌ Создание чека отменено.",
-    )
+    await safe_edit_text(cb.message, "❌ Создание чека отменено.")
     await safe_answer(cb)
